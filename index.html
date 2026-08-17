@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub de Planejamento Inclusivo (DUA)</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--bg);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.875rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .strategy-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .strategy-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .strategy-card ul {
+      padding-left: 1.2rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .strategy-card li {
+      margin-bottom: 0.4rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Planejador Pedagógico Inclusivo (DUA)</h1>
+      <p>Desenvolva planos de aula acessíveis alinhados ao Design Universal para Aprendizagem.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <form id="duaForm">
+          <div class="form-group">
+            <label for="topic">Tema da Aula / Conteúdo:</label>
+            <input type="text" id="topic" placeholder="Ex: Fotossíntese, Revolução Francesa, Equações do 1º Grau" required>
+          </div>
+
+          <div class="form-group">
+            <label for="stage">Etapa de Ensino:</label>
+            <select id="stage">
+              <option value="fundamental1">Ensino Fundamental I</option>
+              <option value="fundamental2" selected>Ensino Fundamental II</option>
+              <option value="medio">Ensino Médio</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Perfis e Necessidades para Incluir na Aula:</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox" value="visual" checked> Estilo Visual</label>
+              <label class="checkbox-item"><input type="checkbox" value="auditory" checked> Estilo Auditivo</label>
+              <label class="checkbox-item"><input type="checkbox" value="kinesthetic" checked> Estilo Cinestésico</label>
+              <label class="checkbox-item"><input type="checkbox" value="tdah"> Estudantes com TDAH</label>
+              <label class="checkbox-item"><input type="checkbox" value="tea"> Estudantes com TEA (Autismo)</label>
+              <label class="checkbox-item"><input type="checkbox" value="visual_impairment"> Baixa Visão / Cegueira</label>
+            </div>
+          </div>
+
+          <button type="submit">Gerar Estratégias Inclusivas</button>
+        </form>
+      </section>
+
+      <section id="resultsSection" class="hidden">
+        <h2 id="planTitle" style="margin-bottom: 1rem; color: var(--text);"></h2>
+        <div id="strategiesContainer" class="results-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const database = {
+      visual: {
+        title: "👁️ Modalidade Visual",
+        items: (topic) => [
+          `Apresentar um mapa mental interativo resumindo os conceitos de ${topic}.`,
+          `Utilizar infográficos, diagramas coloridos e linhas do tempo explicativas.`,
+          `Exibir vídeos curtos e legendados sobre o tema.`
+        ]
+      },
+      auditory: {
+        title: "🎧 Modalidade Auditiva",
+        items: (topic) => [
+          `Promover uma roda de conversa ou debate guiado sobre ${topic}.`,
+          `Indicar podcasts curtos ou narrativas em áudio sobre o conteúdo.`,
+          `Utilizar a técnica de "ensinar o colega" em duplas para articulação verbal.`
+        ]
+      },
+      kinesthetic: {
+        title: "✋ Modalidade Cinestésica",
+        items: (topic) => [
+          `Criar uma atividade prática de construção de modelos físicos referentes a ${topic}.`,
+          `Implementar uma dinâmica de dramatização (role-playing) ou simulação do conceito.`,
+          `Aplicar um quiz interativo com movimentação em sala.`
+        ]
+      },
+      tdah: {
+        title: "⚡ Acessibilidade TDAH",
+        items: (topic) => [
+          `Dividir a explicação de ${topic} em blocos curtos (10-15 min) com pausas ativas.`,
+          `Fornecer um checklist impresso ou digital das etapas da atividade.`,
+          `Permitir o uso de organizadores visuais e limitar distrações visuais/sonoras.`
+        ]
+      },
+      tea: {
+        title: "🧩 Acessibilidade TEA",
+        items: (topic) => [
+          `Apresentar a rotina da aula sobre ${topic} de forma antecipada e previsível na lousa.`,
+          `Utilizar linguagem direta e objetiva, evitando figuras de linguagem ambíguas.`,
+          `Oferecer a opção de trabalho individual ou em grupos reduzidos.`
+        ]
+      },
+      visual_impairment: {
+        title: "👨‍🦯 Acessibilidade Visual",
+        items: (topic) => [
+          `Fornecer audiodescrição detalhada de todas as imagens e materiais de ${topic}.`,
+          `Garantir contraste elevado nos materiais impressos e fontes ampliadas.`,
+          `Utilizar recursos táteis ou objetos concretos para representação do conceito.`
+        ]
+      }
+    };
+
+    document.getElementById('duaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const topic = document.getElementById('topic').value.trim();
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+      const container = document.getElementById('strategiesContainer');
+      const title = document.getElementById('planTitle');
+      const resultsSection = document.getElementById('resultsSection');
+
+      if (!topic) return;
+
+      container.innerHTML = '';
+      title.textContent = `Plano Adaptado: ${topic}`;
+
+      checkboxes.forEach(cb => {
+        const key = cb.value;
+        const data = database[key];
+
+        if (data) {
+          const card = document.createElement('div');
+          card.className = 'strategy-card';
+
+          const cardTitle = document.createElement('h3');
+          cardTitle.textContent = data.title;
+
+          const list = document.createElement('ul');
+          data.items(topic).forEach(itemText => {
+            const li = document.createElement('li');
+            li.textContent = itemText;
+            list.appendChild(li);
+          });
+
+          card.appendChild(cardTitle);
+          card.appendChild(list);
+          container.appendChild(card);
+        }
+      });
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
